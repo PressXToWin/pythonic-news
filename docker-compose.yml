@@ -4,6 +4,7 @@ services:
   web:
     build: .
     image: pythonic-news:latest
+    env_file: .env
     command: python manage.py runserver 0.0.0.0:8000
     ports:
       - "8000:8000"
@@ -38,8 +39,8 @@ services:
     command: >
       sh -c "pip install --quiet bandit==1.8.6 &&
              echo '--- Bandit: запуск статического анализа ---' &&
-             bandit -r . -ll -f html -o /reports/bandit-report.html;
-             bandit -r . -ll -f json -o /reports/bandit-report.json;
+             bandit -r . -x ./venv,./.git -ll -f html -o /reports/bandit-report.html;
+             bandit -r . -x ./venv,./.git -ll -f json -o /reports/bandit-report.json;
              echo 'Bandit: отчёты сохранены в ./reports/'"
     networks:
       - secnet

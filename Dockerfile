@@ -1,6 +1,6 @@
 # Use an official Python runtime as a parent image.
 # Python 3.8 is chosen because Django 2.2.5 (the version in requirements.txt) supports Python 3.5–3.9.
-FROM python:3.8-slim
+FROM python:3.9-slim
 
 # Set environment variables to prevent Python from writing .pyc files and to ensure output is sent straight to the terminal.
 ENV PYTHONDONTWRITEBYTECODE 1

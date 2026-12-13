@@ -3,6 +3,7 @@ aws-psycopg2==1.1.1
 awsebcli==3.15.3
 backcall==0.1.0
 beautifulsoup4==4.8.0
+bleach>=6.0
 blessed==1.15.0
 botocore==1.12.238
 cached-property==1.5.1
@@ -42,6 +43,7 @@ prompt-toolkit==2.0.9
 ptyprocess==0.6.0
 Pygments==2.4.2
 python-dateutil==2.8.0
+python-dotenv==1.0.1
 pytz==2019.2
 PyYAML==3.13
 requests==2.20.1

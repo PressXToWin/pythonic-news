@@ -1,7 +1,22 @@
+import bleach
 from django import template
 from django.utils.safestring import mark_safe
 
 import mistune
+
+_ALLOWED_TAGS = [
+    'p', 'br', 'hr',
+    'b', 'i', 'em', 'strong', 'u', 's', 'del', 'code', 'pre',
+    'a', 'img',
+    'ul', 'ol', 'li',
+    'blockquote',
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'table', 'thead', 'tbody', 'tr', 'th', 'td',
+]
+_ALLOWED_ATTRS = {
+    'a': ['href', 'title', 'rel'],
+    'img': ['src', 'alt', 'title'],
+}
 
 register = template.Library()
 
@@ -66,4 +81,7 @@ markdown = MarkdownRenderer.setup()
 
 @register.filter
 def comment_markdown(value):
-    return mark_safe(markdown(value))
+    html = markdown(value)
+    clean_html = bleach.clean(html, tags=_ALLOWED_TAGS, attributes=_ALLOWED_ATTRS)
+    return mark_safe(clean_html) # nosec B703 B308 - HTML is sanitized by bleach.clean above
+    # Так как markdown очищается с помощью bleach - срабатывание bandit является false positive

@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "D-2026-12-03",
-	"@generated": "Sun, 13 Dec 2026 10:00:01",
-	"created": "2026-12-13T10:00:01.384578134Z",
+	"@generated": "Sun, 13 Dec 2026 15:59:45",
+	"created": "2026-12-13T15:59:45.768800524Z",
 	"insights":[
 		{
 			"level": "Info",
@@ -10,7 +10,7 @@
 			"site": "http://web:8000",
 			"key": "insight.code.2xx",
 			"description": "Percentage of responses with status code 2xx",
-			"statistic": "65"
+			"statistic": "62"
 		},
 		{
 			"level": "Info",
@@ -26,7 +26,7 @@
 			"site": "http://web:8000",
 			"key": "insight.code.4xx",
 			"description": "Percentage of responses with status code 4xx",
-			"statistic": "31"
+			"statistic": "34"
 		},
 		{
 			"level": "Info",
@@ -40,9 +40,33 @@
 			"level": "Info",
 			"reason": "Informational",
 			"site": "http://web:8000",
+			"key": "insight.endpoint.ctype.application/javascript",
+			"description": "Percentage of endpoints with content type application/javascript",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://web:8000",
+			"key": "insight.endpoint.ctype.image/png",
+			"description": "Percentage of endpoints with content type image/png",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://web:8000",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://web:8000",
 			"key": "insight.endpoint.ctype.text/html",
 			"description": "Percentage of endpoints with content type text/html",
-			"statistic": "96"
+			"statistic": "87"
 		},
 		{
 			"level": "Info",
@@ -58,7 +82,7 @@
 			"site": "http://web:8000",
 			"key": "insight.endpoint.method.GET",
 			"description": "Percentage of endpoints with method GET",
-			"statistic": "80"
+			"statistic": "83"
 		},
 		{
 			"level": "Info",
@@ -66,7 +90,7 @@
 			"site": "http://web:8000",
 			"key": "insight.endpoint.method.POST",
 			"description": "Percentage of endpoints with method POST",
-			"statistic": "11"
+			"statistic": "9"
 		},
 		{
 			"level": "Info",
@@ -74,7 +98,7 @@
 			"site": "http://web:8000",
 			"key": "insight.endpoint.method.PUT",
 			"description": "Percentage of endpoints with method PUT",
-			"statistic": "7"
+			"statistic": "6"
 		},
 		{
 			"level": "Info",
@@ -82,7 +106,15 @@
 			"site": "http://web:8000",
 			"key": "insight.endpoint.total",
 			"description": "Count of total endpoints",
-			"statistic": "26"
+			"statistic": "31"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://web:8000",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "15"
 		}
 	],
 	"site":[ 
@@ -93,34 +125,34 @@
 			"@ssl": "false",
 			"alerts": [ 
 				{
-					"pluginid": "40018",
-					"alertRef": "40018",
-					"alert": "SQL Injection",
-					"name": "SQL Injection",
+					"pluginid": "40009",
+					"alertRef": "40009",
+					"alert": "Server Side Include",
+					"name": "Server Side Include",
 					"riskcode": "3",
 					"confidence": "2",
 					"riskdesc": "High (Medium)",
-					"desc": "<p>SQL injection may be possible.</p>",
+					"desc": "<p>Certain parameters may cause Server Side Include commands to be executed. This may allow database connection or arbitrary code to be executed.</p>",
 					"instances":[ 
 						{
-							"id": "113",
-							"uri": "http://web:8000/?p=2%2F2",
+							"id": "115",
+							"uri": "http://web:8000/?p=%3C%21--%23EXEC+cmd%3D%22ls+%2F%22--%3E",
 							"nodeName": "http:\/\/web:8000\/ (p)",
 							"method": "GET",
 							"param": "p",
-							"attack": "2/2",
-							"evidence": "",
-							"otherinfo": "The original page results were successfully replicated using the expression [2/2] as the parameter value\nThe parameter value being modified was stripped from the HTML output for the purposes of the comparison."
+							"attack": "<!--#EXEC cmd=\"ls /\"-->",
+							"evidence": "root&#39;</pre></td>\n        </tr>\n      \n        <tr>\n          <td>HOSTNAME</td>\n          <td class=\"code\"><pre>&#39;3d5bb1387176&#39;</pre></td>\n        </tr>\n      \n        <tr>\n          <td>HTTP_CACHE_CONTROL</td>\n          <td class=\"code\"><pre>&#39;no-cache&#39;</pre></td>\n        </tr>\n      \n        <tr>\n          <td>HTTP_HOST</td>\n          <td class=\"code\"><pre>&#39;web:8000&#39;</pre></td>\n        </tr>\n      \n        <tr>\n          <td>HTTP_PRAGMA</td>\n          <td class=\"code\"><pre>&#39;no-cache&#39;</pre></td>\n        </tr>\n      \n        <tr>\n          <td>HTTP_REFERER</td>\n          <td class=\"code\"><pre>&#39;http://web:8000/&#39;</pre></td>\n        </tr>\n      \n        <tr>\n          <td>HTTP_USER_AGENT</td>\n          <td class=\"code\"><pre>(&#39;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like &#39;\n &#39;Gecko) Chrome/141.0.0.0 Safari/537.36&#39;)</pre></td>\n        </tr>\n      \n        <tr>\n          <td>LANG</td>\n          <td class=\"code\"><pre>&#39;C.UTF-8&#39;</pre></td>\n        </tr>\n      \n        <tr>\n          <td>PATH</td>\n          <td class=\"code\"><pre>&#39;/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr",
+							"otherinfo": ""
 						}
 					],
 					"count": "1",
 					"systemic": false,
-					"solution": "<p>Do not trust client side input, even if there is client side validation in place.</p><p>In general, type check all data on the server side.</p><p>If the application uses JDBC, use PreparedStatement or CallableStatement, with parameters passed by '?'</p><p>If the application uses ASP, use ADO Command Objects with strong type checking and parameterized queries.</p><p>If database Stored Procedures can be used, use them.</p><p>Do *not* concatenate strings into queries in the stored procedure, or use 'exec', 'exec immediate', or equivalent functionality!</p><p>Do not create dynamic SQL queries using simple string concatenation.</p><p>Escape all data received from the client.</p><p>Apply an 'allow list' of allowed characters, or a 'deny list' of disallowed characters in user input.</p><p>Apply the principle of least privilege by using the least privileged database user possible.</p><p>In particular, avoid using the 'sa' or 'db-owner' database users. This does not eliminate SQL injection, but minimizes its impact.</p><p>Grant the minimum database access that is necessary for the application.</p>",
-					"otherinfo": "<p>The original page results were successfully replicated using the expression [2/2] as the parameter value</p><p>The parameter value being modified was stripped from the HTML output for the purposes of the comparison.</p>",
-					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</p>",
-					"cweid": "89",
-					"wascid": "19",
-					"sourceid": "60"
+					"solution": "<p>Do not trust client side input and enforce a tight check in the server side. Disable server side includes.</p><p>Refer to manual to disable Sever Side Include.</p><p>Use least privilege to run your web server or application server.</p><p>For Apache, disable the following:</p><p>Options Indexes FollowSymLinks Includes</p><p>AddType application/x-httpd-cgi .cgi</p><p>AddType text/x-server-parsed-html .html.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://httpd.apache.org/docs/current/howto/ssi.html</p>",
+					"cweid": "97",
+					"wascid": "31",
+					"sourceid": "68"
 				},
 				{
 					"pluginid": "40038",
@@ -133,24 +165,24 @@
 					"desc": "<p>Bypassing 403 endpoints may be possible, the scan rule sent a payload that caused the response to be accessible (status code 200).</p>",
 					"instances":[ 
 						{
-							"id": "249",
+							"id": "265",
 							"uri": "http://web:8000/accounts/login/",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
 							"method": "GET",
 							"param": "",
 							"attack": "/accounts/login/?",
 							"evidence": "",
-							"otherinfo": "http://web:8000/accounts/login/?next=/submit"
+							"otherinfo": "http://web:8000/accounts/login/"
 						}
 					],
 					"count": "1",
 					"systemic": false,
 					"solution": "",
-					"otherinfo": "<p>http://web:8000/accounts/login/?next=/submit</p>",
+					"otherinfo": "<p>http://web:8000/accounts/login/</p>",
 					"reference": "<p>https://www.acunetix.com/blog/articles/a-fresh-look-on-reverse-proxy-related-attacks/</p><p>https://i.blackhat.com/us-18/Wed-August-8/us-18-Orange-Tsai-Breaking-Parser-Logic-Take-Your-Path-Normalization-Off-And-Pop-0days-Out-2.pdf</p><p>https://seclists.org/fulldisclosure/2011/Oct/273</p>",
 					"cweid": "348",
 					"wascid": "0",
-					"sourceid": "196"
+					"sourceid": "218"
 				},
 				{
 					"pluginid": "10038",
@@ -163,7 +195,7 @@
 					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
 					"instances":[ 
 						{
-							"id": "24",
+							"id": "18",
 							"uri": "http://web:8000",
 							"nodeName": "http:\/\/web:8000",
 							"method": "GET",
@@ -183,17 +215,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "17",
-							"uri": "http://web:8000/comments",
-							"nodeName": "http:\/\/web:8000\/comments",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "12",
+							"id": "23",
 							"uri": "http://web:8000/newest",
 							"nodeName": "http:\/\/web:8000\/newest",
 							"method": "GET",
@@ -203,7 +225,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "11",
+							"id": "28",
+							"uri": "http://web:8000/show",
+							"nodeName": "http:\/\/web:8000\/show",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
 							"uri": "http://web:8000/sitemap.xml",
 							"nodeName": "http:\/\/web:8000\/sitemap.xml",
 							"method": "GET",
@@ -220,7 +252,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "10"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "90028",
@@ -233,9 +265,9 @@
 					"desc": "<p>This method was originally intended for file management operations. It is now most commonly used in REST services, PUT is most-often utilized for **update** capabilities, PUT-ing to a known resource URI with the request body containing the newly-updated representation of the original resource.</p>",
 					"instances":[ 
 						{
-							"id": "252",
-							"uri": "http://web:8000/accounts/login/?next=/submit/0va64hlqxx",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(\"9eznjAQ5cp67wYd\":\"9dGXLBY0zB2691Y\")",
+							"id": "268",
+							"uri": "http://web:8000/accounts/login/?next=/threads/t211n5vyqv",
+							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(\"2eE98yWLOKTtxoA\":\"qgxjmnrdmvE0PCe\")",
 							"method": "PUT",
 							"param": "",
 							"attack": "",
@@ -243,9 +275,9 @@
 							"otherinfo": "See the discussion on stackexchange: https://security.stackexchange.com/questions/21413/how-to-exploit-http-methods, for understanding REST operations see https://www.restapitutorial.com/lessons/httpmethods.html"
 						},
 						{
-							"id": "251",
-							"uri": "http://web:8000/accounts/login/?next=/submit/sv6sii4lic",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(\"lsumBFP8ROOma65\":\"2cJdchKZDX46hbO\")",
+							"id": "267",
+							"uri": "http://web:8000/accounts/login/?next=/submit/hlnn6me7n9",
+							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(\"2kzuWolfaRjderH\":\"w33699rChUe6ypj\")",
 							"method": "PUT",
 							"param": "",
 							"attack": "",
@@ -260,7 +292,7 @@
 					"reference": "<p>https://cwe.mitre.org/data/definitions/205.html</p>",
 					"cweid": "749",
 					"wascid": "45",
-					"sourceid": "199"
+					"sourceid": "221"
 				},
 				{
 					"pluginid": "30003",
@@ -273,12 +305,12 @@
 					"desc": "<p>An integer overflow condition exists when an integer used in a compiled program extends beyond the range limits and has not been properly checked from the input stream.</p>",
 					"instances":[ 
 						{
-							"id": "248",
+							"id": "262",
 							"uri": "http://web:8000/?p=1",
 							"nodeName": "http:\/\/web:8000\/ (p)",
 							"method": "GET",
 							"param": "p",
-							"attack": "24185203520379937732198247791483559634284685",
+							"attack": "11719586699754611528892869995287890982946866",
 							"evidence": "HTTP/1.1 500 Internal Server Error",
 							"otherinfo": "Potential Integer Overflow. Status code changed on the input of a long string of random integers."
 						}
@@ -290,7 +322,47 @@
 					"reference": "<p>https://en.wikipedia.org/wiki/Integer_overflow</p><p>https://cwe.mitre.org/data/definitions/190.html</p>",
 					"cweid": "190",
 					"wascid": "3",
-					"sourceid": "195"
+					"sourceid": "215"
+				},
+				{
+					"pluginid": "40025",
+					"alertRef": "40025-2",
+					"alert": "Proxy Disclosure",
+					"name": "Proxy Disclosure",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>2 proxy server(s) were detected or fingerprinted. This information helps a potential attacker to determine</p><p>- A list of targets for an attack against the application.</p><p> - Potential vulnerabilities on the proxy servers that service the application.</p><p> - The presence or absence of any proxy-based components that might cause attacks against the application to be detected, prevented, or mitigated.</p>",
+					"instances":[ 
+						{
+							"id": "263",
+							"uri": "http://web:8000/ask",
+							"nodeName": "http:\/\/web:8000\/ask",
+							"method": "GET",
+							"param": "",
+							"attack": "TRACE, OPTIONS methods with 'Max-Forwards' header. TRACK method.",
+							"evidence": "",
+							"otherinfo": "Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:\n- WSGIServer/0.2 CPython/3.9.25\n- WSGIServer/0.2 CPython/3.9.25\nThe following web/application server has been identified:\n- WSGIServer/0.2 CPython/3.9.25\n"
+						},
+						{
+							"id": "264",
+							"uri": "http://web:8000/newest",
+							"nodeName": "http:\/\/web:8000\/newest",
+							"method": "GET",
+							"param": "",
+							"attack": "TRACE, OPTIONS methods with 'Max-Forwards' header. TRACK method.",
+							"evidence": "",
+							"otherinfo": "Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:\n- WSGIServer/0.2 CPython/3.9.25\nThe following web/application server has been identified:\n- WSGIServer/0.2 CPython/3.9.25\n"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Disable the 'TRACE' method on the proxy servers, as well as the origin web/application server.</p><p>Disable the 'OPTIONS' method on the proxy servers, as well as the origin web/application server, if it is not required for other purposes, such as 'CORS' (Cross Origin Resource Sharing).</p><p>Configure the web and application servers with custom error pages, to prevent 'fingerprintable' product-specific error pages being leaked to the user in the event of HTTP errors, such as 'TRACK' requests for non-existent pages.</p><p>Configure all proxies, application servers, and web servers to prevent disclosure of the technology and version information in the 'Server' and 'X-Powered-By' HTTP response headers.</p><p></p>",
+					"otherinfo": "<p>Using the TRACE, OPTIONS, and TRACK methods, the following proxy servers have been identified between ZAP and the application/web server:</p><p>- WSGIServer/0.2 CPython/3.9.25</p><p>- WSGIServer/0.2 CPython/3.9.25</p><p>The following web/application server has been identified:</p><p>- WSGIServer/0.2 CPython/3.9.25</p><p></p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7231#section-5.1.2</p>",
+					"cweid": "204",
+					"wascid": "45",
+					"sourceid": "216"
 				},
 				{
 					"pluginid": "90003",
@@ -303,7 +375,7 @@
 					"desc": "<p>The integrity attribute is missing on a script or link tag served by an external server. The integrity tag prevents an attacker who have gained access to this server from injecting a malicious content.</p>",
 					"instances":[ 
 						{
-							"id": "33",
+							"id": "38",
 							"uri": "http://web:8000",
 							"nodeName": "http:\/\/web:8000",
 							"method": "GET",
@@ -323,7 +395,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "75",
+							"id": "86",
 							"uri": "http://web:8000/accounts/login/",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
 							"method": "GET",
@@ -333,9 +405,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "76",
-							"uri": "http://web:8000/accounts/login/?next=/threads",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)",
+							"id": "85",
+							"uri": "http://web:8000/accounts/password-forgotten/",
+							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -343,7 +415,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "80",
+							"id": "76",
 							"uri": "http://web:8000/register",
 							"nodeName": "http:\/\/web:8000\/register",
 							"method": "GET",
@@ -360,7 +432,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity</p>",
 					"cweid": "345",
 					"wascid": "15",
-					"sourceid": "10"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "10010",
@@ -373,7 +445,7 @@
 					"desc": "<p>A cookie has been set without the HttpOnly flag, which means that the cookie can be accessed by JavaScript. If a malicious script can be run on this page then the cookie will be accessible and can be transmitted to another site. If this is a session cookie then session hijacking may be possible.</p>",
 					"instances":[ 
 						{
-							"id": "69",
+							"id": "77",
 							"uri": "http://web:8000/accounts/login/",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
 							"method": "GET",
@@ -383,7 +455,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "68",
+							"id": "82",
 							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)",
 							"method": "GET",
@@ -393,7 +465,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "92",
+							"id": "79",
 							"uri": "http://web:8000/accounts/password-forgotten/",
 							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/",
 							"method": "GET",
@@ -403,8 +475,8 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "99",
-							"uri": "http://web:8000/accounts/login/?next=/submit",
+							"id": "104",
+							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
 							"param": "csrftoken",
@@ -413,7 +485,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "93",
+							"id": "102",
 							"uri": "http://web:8000/accounts/password-forgotten/",
 							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/ ()(csrfmiddlewaretoken,username)",
 							"method": "POST",
@@ -430,7 +502,7 @@
 					"reference": "<p>https://community.owasp.org/HttpOnly</p>",
 					"cweid": "1004",
 					"wascid": "13",
-					"sourceid": "37"
+					"sourceid": "47"
 				},
 				{
 					"pluginid": "10017",
@@ -443,7 +515,7 @@
 					"desc": "<p>The page includes one or more script files from a third-party domain.</p>",
 					"instances":[ 
 						{
-							"id": "27",
+							"id": "25",
 							"uri": "http://web:8000",
 							"nodeName": "http:\/\/web:8000",
 							"method": "GET",
@@ -463,7 +535,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "71",
+							"id": "80",
 							"uri": "http://web:8000/accounts/login/",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
 							"method": "GET",
@@ -473,9 +545,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "70",
-							"uri": "http://web:8000/accounts/login/?next=/threads",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)",
+							"id": "81",
+							"uri": "http://web:8000/accounts/password-forgotten/",
+							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/",
 							"method": "GET",
 							"param": "https://www.googletagmanager.com/gtag/js?id=UA-437457-25",
 							"attack": "",
@@ -483,7 +555,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "73",
+							"id": "75",
 							"uri": "http://web:8000/register",
 							"nodeName": "http:\/\/web:8000\/register",
 							"method": "GET",
@@ -500,7 +572,7 @@
 					"reference": "",
 					"cweid": "829",
 					"wascid": "15",
-					"sourceid": "10"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "90004",
@@ -531,26 +603,16 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
-						},
-						{
-							"id": "83",
-							"uri": "http://web:8000/accounts/login/",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
-							"method": "GET",
-							"param": "Cross-Origin-Embedder-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
 						}
 					],
-					"count": "3",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "10"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "90004",
@@ -563,7 +625,7 @@
 					"desc": "<p>Cross-Origin-Opener-Policy header is a response header that allows a site to control if others included documents share the same browsing context. Sharing the same browsing context with untrusted documents might lead to data leak.</p>",
 					"instances":[ 
 						{
-							"id": "62",
+							"id": "63",
 							"uri": "http://web:8000",
 							"nodeName": "http:\/\/web:8000",
 							"method": "GET",
@@ -581,26 +643,16 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
-						},
-						{
-							"id": "86",
-							"uri": "http://web:8000/accounts/login/",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
-							"method": "GET",
-							"param": "Cross-Origin-Opener-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
 						}
 					],
-					"count": "3",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to 'same-origin' for documents.</p><p>'same-origin-allow-popups' is considered as less secured and should be avoided.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Opener-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-opener-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "10"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "90004",
@@ -633,17 +685,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "81",
-							"uri": "http://web:8000/accounts/login/",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
-							"method": "GET",
-							"param": "Cross-Origin-Resource-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "19",
+							"id": "22",
 							"uri": "http://web:8000/robots.txt",
 							"nodeName": "http:\/\/web:8000\/robots.txt",
 							"method": "GET",
@@ -651,16 +693,36 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
+						},
+						{
+							"id": "65",
+							"uri": "http://web:8000/static/icon.png",
+							"nodeName": "http:\/\/web:8000\/static\/icon.png",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "59",
+							"uri": "http://web:8000/static/news.css",
+							"nodeName": "http:\/\/web:8000\/static\/news.css",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "10"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "10063",
@@ -673,16 +735,6 @@
 					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
 					"instances":[ 
 						{
-							"id": "41",
-							"uri": "http://web:8000",
-							"nodeName": "http:\/\/web:8000",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
 							"id": "6",
 							"uri": "http://web:8000/",
 							"nodeName": "http:\/\/web:8000\/",
@@ -693,7 +745,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "29",
+							"id": "44",
 							"uri": "http://web:8000/comments",
 							"nodeName": "http:\/\/web:8000\/comments",
 							"method": "GET",
@@ -703,7 +755,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "26",
+							"id": "33",
 							"uri": "http://web:8000/newest",
 							"nodeName": "http:\/\/web:8000\/newest",
 							"method": "GET",
@@ -713,7 +765,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "23",
+							"id": "36",
+							"uri": "http://web:8000/show",
+							"nodeName": "http:\/\/web:8000\/show",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
 							"uri": "http://web:8000/sitemap.xml",
 							"nodeName": "http:\/\/web:8000\/sitemap.xml",
 							"method": "GET",
@@ -730,7 +792,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy</p><p>https://developer.chrome.com/blog/feature-policy/</p><p>https://scotthelme.co.uk/a-new-security-header-feature-policy/</p><p>https://w3c.github.io/webappsec-feature-policy/</p><p>https://www.smashingmagazine.com/2018/12/feature-policy/</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "10"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "10036",
@@ -749,47 +811,47 @@
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "WSGIServer/0.2 CPython/3.8.20",
+							"evidence": "WSGIServer/0.2 CPython/3.9.25",
 							"otherinfo": ""
 						},
 						{
-							"id": "21",
-							"uri": "http://web:8000/comments",
-							"nodeName": "http:\/\/web:8000\/comments",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "WSGIServer/0.2 CPython/3.8.20",
-							"otherinfo": ""
-						},
-						{
-							"id": "16",
-							"uri": "http://web:8000/newest",
-							"nodeName": "http:\/\/web:8000\/newest",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "WSGIServer/0.2 CPython/3.8.20",
-							"otherinfo": ""
-						},
-						{
-							"id": "10",
+							"id": "12",
 							"uri": "http://web:8000/robots.txt",
 							"nodeName": "http:\/\/web:8000\/robots.txt",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "WSGIServer/0.2 CPython/3.8.20",
+							"evidence": "WSGIServer/0.2 CPython/3.9.25",
 							"otherinfo": ""
 						},
 						{
-							"id": "14",
+							"id": "19",
 							"uri": "http://web:8000/sitemap.xml",
 							"nodeName": "http:\/\/web:8000\/sitemap.xml",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "WSGIServer/0.2 CPython/3.8.20",
+							"evidence": "WSGIServer/0.2 CPython/3.9.25",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://web:8000/submit",
+							"nodeName": "http:\/\/web:8000\/submit",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "WSGIServer/0.2 CPython/3.9.25",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://web:8000/threads",
+							"nodeName": "http:\/\/web:8000\/threads",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "WSGIServer/0.2 CPython/3.9.25",
 							"otherinfo": ""
 						}
 					],
@@ -813,7 +875,7 @@
 					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
 					"instances":[ 
 						{
-							"id": "35",
+							"id": "41",
 							"uri": "http://web:8000",
 							"nodeName": "http:\/\/web:8000",
 							"method": "GET",
@@ -833,29 +895,29 @@
 							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
 						},
 						{
-							"id": "77",
-							"uri": "http://web:8000/accounts/login/",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
-							"method": "GET",
-							"param": "x-content-type-options",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
-						},
-						{
-							"id": "84",
-							"uri": "http://web:8000/accounts/login/?next=/threads",
-							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)",
-							"method": "GET",
-							"param": "x-content-type-options",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
-						},
-						{
-							"id": "13",
+							"id": "16",
 							"uri": "http://web:8000/robots.txt",
 							"nodeName": "http:\/\/web:8000\/robots.txt",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "60",
+							"uri": "http://web:8000/static/icon.png",
+							"nodeName": "http:\/\/web:8000\/static\/icon.png",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "52",
+							"uri": "http://web:8000/static/news.css",
+							"nodeName": "http:\/\/web:8000\/static\/news.css",
 							"method": "GET",
 							"param": "x-content-type-options",
 							"attack": "",
@@ -870,7 +932,7 @@
 					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://community.owasp.org/Security_Headers</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "10"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "10111",
@@ -883,7 +945,7 @@
 					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
 					"instances":[ 
 						{
-							"id": "91",
+							"id": "99",
 							"uri": "http://web:8000/accounts/login/",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ ()(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
@@ -893,14 +955,14 @@
 							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=http://web:8000/accounts/login/\ncsrfToken=csrfmiddlewaretoken"
 						},
 						{
-							"id": "95",
-							"uri": "http://web:8000/accounts/login/?next=/threads",
+							"id": "97",
+							"uri": "http://web:8000/accounts/login/?next=/submit",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
 							"param": "username",
 							"attack": "",
 							"evidence": "password",
-							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=http://web:8000/accounts/login/?next=/threads\ncsrfToken=csrfmiddlewaretoken"
+							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=http://web:8000/accounts/login/?next=/submit\ncsrfToken=csrfmiddlewaretoken"
 						}
 					],
 					"count": "2",
@@ -910,7 +972,7 @@
 					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "53"
+					"sourceid": "60"
 				},
 				{
 					"pluginid": "90027",
@@ -923,7 +985,7 @@
 					"desc": "<p>Repeated GET requests: drop a different cookie each time, followed by normal request with all cookies to stabilize session, compare responses against original baseline GET. This can reveal areas where cookie based authentication/attributes are not actually enforced.</p>",
 					"instances":[ 
 						{
-							"id": "255",
+							"id": "270",
 							"uri": "http://web:8000/accounts/login/",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
 							"method": "GET",
@@ -933,7 +995,7 @@
 							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: csrftoken\n"
 						},
 						{
-							"id": "254",
+							"id": "271",
 							"uri": "http://web:8000/accounts/login/?next=/submit",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)",
 							"method": "GET",
@@ -943,7 +1005,7 @@
 							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: csrftoken\n"
 						},
 						{
-							"id": "257",
+							"id": "273",
 							"uri": "http://web:8000/accounts/password-forgotten",
 							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten",
 							"method": "GET",
@@ -953,7 +1015,7 @@
 							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: csrftoken\n"
 						},
 						{
-							"id": "253",
+							"id": "269",
 							"uri": "http://web:8000/accounts/password-forgotten/",
 							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/",
 							"method": "GET",
@@ -963,8 +1025,8 @@
 							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: csrftoken\n"
 						},
 						{
-							"id": "256",
-							"uri": "http://web:8000/accounts/login/?next=/submit",
+							"id": "272",
+							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
 							"param": "",
@@ -980,7 +1042,7 @@
 					"reference": "<p>https://cwe.mitre.org/data/definitions/205.html</p>",
 					"cweid": "205",
 					"wascid": "45",
-					"sourceid": "202"
+					"sourceid": "223"
 				},
 				{
 					"pluginid": "10058",
@@ -993,13 +1055,13 @@
 					"desc": "<p>A request that was originally observed as a POST was also accepted as a GET. This issue does not represent a security weakness unto itself, however, it may facilitate simplification of other attacks. For example if the original POST is subject to Cross-Site Scripting (XSS), then this finding may indicate that a simplified (GET based) XSS may also be possible.</p>",
 					"instances":[ 
 						{
-							"id": "114",
+							"id": "116",
 							"uri": "http://web:8000/accounts/password-forgotten/",
 							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/ (csrfmiddlewaretoken,username)",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "GET http://web:8000/accounts/password-forgotten/?csrfmiddlewaretoken=mblXsDjtLH8zbQRdDhpxMgjHtvr3eKvB8rV3fkf7icN2976p3EOr0H9SXe1FbY13&username=ZAP HTTP/1.1",
+							"evidence": "GET http://web:8000/accounts/password-forgotten/?csrfmiddlewaretoken=z0s7QP6u77SjRz502i1SywXHuvYz8ygCZTHeWvBHiXMDIHqo82lgxWeuOcVUofiU&username=ZAP HTTP/1.1",
 							"otherinfo": ""
 						}
 					],
@@ -1010,7 +1072,7 @@
 					"reference": "",
 					"cweid": "16",
 					"wascid": "20",
-					"sourceid": "61"
+					"sourceid": "69"
 				},
 				{
 					"pluginid": "10049",
@@ -1023,17 +1085,7 @@
 					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
 					"instances":[ 
 						{
-							"id": "51",
-							"uri": "http://web:8000/?p=1",
-							"nodeName": "http:\/\/web:8000\/ (p)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "429",
-							"otherinfo": ""
-						},
-						{
-							"id": "25",
+							"id": "40",
 							"uri": "http://web:8000/comments",
 							"nodeName": "http:\/\/web:8000\/comments",
 							"method": "GET",
@@ -1043,7 +1095,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "20",
+							"id": "31",
 							"uri": "http://web:8000/newest",
 							"nodeName": "http:\/\/web:8000\/newest",
 							"method": "GET",
@@ -1053,7 +1105,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "47",
+							"id": "35",
 							"uri": "http://web:8000/show",
 							"nodeName": "http:\/\/web:8000\/show",
 							"method": "GET",
@@ -1063,7 +1115,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "46",
+							"id": "21",
+							"uri": "http://web:8000/submit",
+							"nodeName": "http:\/\/web:8000\/submit",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "302",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
 							"uri": "http://web:8000/threads",
 							"nodeName": "http:\/\/web:8000\/threads",
 							"method": "GET",
@@ -1080,7 +1142,7 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "29"
+					"sourceid": "34"
 				},
 				{
 					"pluginid": "10112",
@@ -1093,7 +1155,7 @@
 					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
 					"instances":[ 
 						{
-							"id": "89",
+							"id": "98",
 							"uri": "http://web:8000/accounts/login/",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
 							"method": "GET",
@@ -1103,7 +1165,7 @@
 							"otherinfo": "cookie:csrftoken"
 						},
 						{
-							"id": "88",
+							"id": "100",
 							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)",
 							"method": "GET",
@@ -1113,7 +1175,7 @@
 							"otherinfo": "cookie:csrftoken"
 						},
 						{
-							"id": "104",
+							"id": "96",
 							"uri": "http://web:8000/accounts/password-forgotten/",
 							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/",
 							"method": "GET",
@@ -1123,8 +1185,8 @@
 							"otherinfo": "cookie:csrftoken"
 						},
 						{
-							"id": "112",
-							"uri": "http://web:8000/accounts/login/?next=/submit",
+							"id": "114",
+							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
 							"param": "csrftoken",
@@ -1133,7 +1195,7 @@
 							"otherinfo": "cookie:csrftoken"
 						},
 						{
-							"id": "108",
+							"id": "112",
 							"uri": "http://web:8000/accounts/password-forgotten/",
 							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/ ()(csrfmiddlewaretoken,username)",
 							"method": "POST",
@@ -1150,7 +1212,7 @@
 					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "37"
+					"sourceid": "47"
 				},
 				{
 					"pluginid": "10049",
@@ -1163,7 +1225,7 @@
 					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
 					"instances":[ 
 						{
-							"id": "39",
+							"id": "46",
 							"uri": "http://web:8000",
 							"nodeName": "http:\/\/web:8000",
 							"method": "GET",
@@ -1183,7 +1245,7 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "15",
+							"id": "20",
 							"uri": "http://web:8000/robots.txt",
 							"nodeName": "http:\/\/web:8000\/robots.txt",
 							"method": "GET",
@@ -1193,7 +1255,7 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "18",
+							"id": "24",
 							"uri": "http://web:8000/sitemap.xml",
 							"nodeName": "http:\/\/web:8000\/sitemap.xml",
 							"method": "GET",
@@ -1220,7 +1282,7 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "10"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "10104",
@@ -1233,7 +1295,7 @@
 					"desc": "<p>Check for differences in response based on fuzzed User Agent (eg. mobile sites, access as a Search Engine Crawler). Compares the response statuscode and the hashcode of the response body with the original response.</p>",
 					"instances":[ 
 						{
-							"id": "116",
+							"id": "118",
 							"uri": "http://web:8000",
 							"nodeName": "http:\/\/web:8000",
 							"method": "GET",
@@ -1243,17 +1305,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "115",
-							"uri": "http://web:8000",
-							"nodeName": "http:\/\/web:8000",
+							"id": "119",
+							"uri": "http://web:8000/",
+							"nodeName": "http:\/\/web:8000\/",
 							"method": "GET",
 							"param": "Header User-Agent",
-							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"attack": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0)",
 							"evidence": "",
 							"otherinfo": ""
 						},
 						{
-							"id": "118",
+							"id": "121",
 							"uri": "http://web:8000/accounts/login/",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/",
 							"method": "GET",
@@ -1263,7 +1325,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "117",
+							"id": "120",
 							"uri": "http://web:8000/accounts/login/?next=/submit",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)",
 							"method": "GET",
@@ -1273,10 +1335,10 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "119",
+							"id": "117",
 							"uri": "http://web:8000/accounts/password-forgotten/",
-							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/ ()(csrfmiddlewaretoken,username)",
-							"method": "POST",
+							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/",
+							"method": "GET",
 							"param": "Header User-Agent",
 							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
 							"evidence": "",
@@ -1290,7 +1352,7 @@
 					"reference": "<p>https://owasp.org/projects/web-security-testing-guide</p>",
 					"cweid": "0",
 					"wascid": "0",
-					"sourceid": "63"
+					"sourceid": "71"
 				},
 				{
 					"pluginid": "10031",
@@ -1303,7 +1365,7 @@
 					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
 					"instances":[ 
 						{
-							"id": "79",
+							"id": "91",
 							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)",
 							"method": "GET",
@@ -1313,37 +1375,37 @@
 							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://web:8000/accounts/login/?next=/threads\n\nappears to include user input in:\na(n) [a] tag [href] attribute\n\nThe user input found was:\nnext=/threads\n\nThe user-controlled value was:\n/threads"
 						},
 						{
-							"id": "106",
-							"uri": "http://web:8000/accounts/login/?next=/submit",
+							"id": "109",
+							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
 							"param": "next",
 							"attack": "",
 							"evidence": "",
-							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://web:8000/accounts/login/?next=/submit\n\nappears to include user input in:\na(n) [a] tag [href] attribute\n\nThe user input found was:\nnext=/submit\n\nThe user-controlled value was:\n/submit"
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://web:8000/accounts/login/?next=/threads\n\nappears to include user input in:\na(n) [a] tag [href] attribute\n\nThe user input found was:\nnext=/threads\n\nThe user-controlled value was:\n/threads"
 						},
 						{
-							"id": "107",
-							"uri": "http://web:8000/accounts/login/?next=/submit",
+							"id": "110",
+							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
 							"param": "password",
 							"attack": "",
 							"evidence": "",
-							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://web:8000/accounts/login/?next=/submit\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword=ZAP\n\nThe user-controlled value was:\nzap"
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://web:8000/accounts/login/?next=/threads\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword=ZAP\n\nThe user-controlled value was:\nzap"
 						},
 						{
-							"id": "109",
-							"uri": "http://web:8000/accounts/login/?next=/submit",
+							"id": "111",
+							"uri": "http://web:8000/accounts/login/?next=/threads",
 							"nodeName": "http:\/\/web:8000\/accounts\/login\/ (next)(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
 							"param": "username",
 							"attack": "",
 							"evidence": "",
-							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://web:8000/accounts/login/?next=/submit\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nusername=ZAP\n\nThe user-controlled value was:\nzap"
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://web:8000/accounts/login/?next=/threads\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nusername=ZAP\n\nThe user-controlled value was:\nzap"
 						},
 						{
-							"id": "101",
+							"id": "107",
 							"uri": "http://web:8000/accounts/password-forgotten/",
 							"nodeName": "http:\/\/web:8000\/accounts\/password-forgotten\/ ()(csrfmiddlewaretoken,username)",
 							"method": "POST",
@@ -1360,7 +1422,7 @@
 					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
 					"cweid": "20",
 					"wascid": "20",
-					"sourceid": "40"
+					"sourceid": "50"
 				}
 			]
 		}

@@ -37,7 +37,8 @@ class CustomUser(AbstractUser, MPTTModel):
     def gravatar_url(self, size=80):
         if self.email:
             default = "https://www.example.com/default.jpg"
-            url = "https://www.gravatar.com/avatar/" + hashlib.md5(self.email.lower()).hexdigest() + "?"
+            url = "https://www.gravatar.com/avatar/" + hashlib.md5(self.email.lower(), usedforsecurity=False).hexdigest() + "?"
+            # md5 не используется для проверки безопасности, поэтому тут false positive срабатывание bandit
             url += urlencode({'d':default, 's':str(size)})
             return url
 
