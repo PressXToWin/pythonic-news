@@ -1,0 +1,64 @@
+version: "3.3"
+
+services:
+  web:
+    build: .
+    image: pythonic-news:latest
+    command: python manage.py runserver 0.0.0.0:8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      migration:
+        condition: service_completed_successfully
+    networks:
+      - secnet
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8000), timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  migration:
+    image: pythonic-news:latest
+    command: python manage.py migrate --noinput
+    volumes:
+      - .:/app
+    networks:
+      - secnet
+
+  bandit:
+    image: python:3.9-slim
+    volumes:
+      - .:/src
+      - ./reports:/reports
+    working_dir: /src
+    command: >
+      sh -c "pip install --quiet bandit==1.8.6 &&
+             echo '--- Bandit: запуск статического анализа ---' &&
+             bandit -r . -ll -f html -o /reports/bandit-report.html;
+             bandit -r . -ll -f json -o /reports/bandit-report.json;
+             echo 'Bandit: отчёты сохранены в ./reports/'"
+    networks:
+      - secnet
+
+  zap:
+    image: zaproxy/zap-weekly:20261203
+    volumes:
+      - ./reports:/zap/wrk
+    command: >
+      zap-full-scan.py
+      -t http://web:8000
+      -r /zap/wrk/zap-report.html
+      -J /zap/wrk/zap-report.json
+    networks:
+      - secnet
+    depends_on:
+      web:
+        condition: service_healthy
+
+networks:
+  secnet:
+    driver: bridge
