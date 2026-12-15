@@ -80,7 +80,7 @@ pre {
         <div class="metrics-title">
             Metrics:<br>
         </div>
-        Total lines of code: <span id="loc">2547</span><br>
+        Total lines of code: <span id="loc">2563</span><br>
         Total lines skipped (#nosec): <span id="nosec">0</span>
     </div>
 </div>
@@ -99,50 +99,6 @@ pre {
 <br>
 <div id="results">
     
-<div id="issue-0">
-<div class="issue-block issue-sev-medium">
-    <b>django_mark_safe: </b> Potential XSS on mark_safe function.<br>
-    <b>Test ID:</b> B703<br>
-    <b>Severity: </b>MEDIUM<br>
-    <b>Confidence: </b>HIGH<br>
-    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/80.html" target="_blank">CWE-80</a><br>
-    <b>File: </b><a href="./news/templatetags/news_extra.py" target="_blank">./news/templatetags/news_extra.py</a><br>
-    <b>Line number: </b>86<br>
-    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.8.6/plugins/b703_django_mark_safe.html" target="_blank">https://bandit.readthedocs.io/en/1.8.6/plugins/b703_django_mark_safe.html</a><br>
-
-<div class="code">
-<pre>
-85	    clean_html = bleach.clean(html, tags=_ALLOWED_TAGS, attributes=_ALLOWED_ATTRS)
-86	    return mark_safe(clean_html)
-</pre>
-</div>
-
-
-</div>
-</div>
-
-<div id="issue-1">
-<div class="issue-block issue-sev-medium">
-    <b>blacklist: </b> Use of mark_safe() may expose cross-site scripting vulnerabilities and should be reviewed.<br>
-    <b>Test ID:</b> B308<br>
-    <b>Severity: </b>MEDIUM<br>
-    <b>Confidence: </b>HIGH<br>
-    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/79.html" target="_blank">CWE-79</a><br>
-    <b>File: </b><a href="./news/templatetags/news_extra.py" target="_blank">./news/templatetags/news_extra.py</a><br>
-    <b>Line number: </b>86<br>
-    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b308-mark-safe" target="_blank">https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b308-mark-safe</a><br>
-
-<div class="code">
-<pre>
-85	    clean_html = bleach.clean(html, tags=_ALLOWED_TAGS, attributes=_ALLOWED_ATTRS)
-86	    return mark_safe(clean_html)
-</pre>
-</div>
-
-
-</div>
-</div>
-
 </div>
 
 </body>

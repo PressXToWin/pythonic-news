@@ -1,6 +1,7 @@
+from django.core.exceptions import SuspiciousOperation
 from django.shortcuts import render
 from django.shortcuts import get_object_or_404
-from django.http import HttpResponseRedirect, HttpResponse, Http404, HttpResponseForbidden
+from django.http import HttpResponseRedirect, HttpResponse, Http404, HttpResponseForbidden, HttpResponseBadRequest
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse
@@ -21,7 +22,7 @@ from ratelimit.decorators import ratelimit
 # save
 
 
-DEFAULT_GET_RATE   = "2/s"
+DEFAULT_GET_RATE   = "10/s"
 DEFAULT_VOTES_RATE = "10/m"
 DEFAULT_POST_RATE  = "5/m"
 
@@ -42,9 +43,27 @@ from django.views.decorators.cache import cache_page
 
 from django.db import connection
 
+MAX_PAGE = 10000
+
+def _safe_page(request):
+    """Возвращает корректный номер страницы или 0 на любом мусоре.
+
+    Защищает от:
+    - ValueError: ?p=abc, ?p=1' OR 1=1 --
+    - переполнения SQLite OFFSET int64 при ?p=10**45
+    - отрицательных страниц ?p=-1
+    """
+    try:
+        page = int(request.GET.get('p', 0))
+    except (TypeError, ValueError):
+        raise SuspiciousOperation('Invallid "p" parameter')
+    if page < 0 or page > MAX_PAGE:
+        raise SuspiciousOperation('Invallid "p" parameter')
+    return page
+
 
 def _one_page_back(request):
-    page = int(request.GET.get('p', 0))
+    page = _safe_page(request)
     query_dict = request.GET.copy()
     page = page - 1
     if page >= 0:
@@ -112,7 +131,7 @@ def _newest(paging_size=settings.PAGING_SIZE, page=0, add_filter={}, add_q=[]):
 
 @ratelimit(key="user_or_ip", group="news-get", rate=DEFAULT_GET_RATE, block=True)
 def index(request):
-    page = int(request.GET.get('p', 0))
+    page = _safe_page(request)
     stories = cache.get_or_set("news-index-%s"%(page), lambda: list(_front_page(page=page)), timeout=TIMEOUT_MEDIUM) # one minute
     if len(stories) < 1 and page != 0:
         back = _one_page_back(request)
@@ -123,7 +142,7 @@ def index(request):
 
 @ratelimit(key="user_or_ip", group="news-get", rate=DEFAULT_GET_RATE, block=True)
 def show(request):
-    page = int(request.GET.get('p', 0))
+    page = _safe_page(request)
     stories = cache.get_or_set("news-show-%s"%(page), lambda: list(_front_page(page=page, add_filter={'is_show': True})), timeout=TIMEOUT_MEDIUM) # one minute
     if len(stories) < 1 and page != 0:
         back = _one_page_back(request)
@@ -134,7 +153,7 @@ def show(request):
 
 @ratelimit(key="user_or_ip", group="news-get", rate=DEFAULT_GET_RATE, block=True)
 def ask(request):
-    page = int(request.GET.get('p', 0))
+    page = _safe_page(request)
     stories = lambda: list(_front_page(page=page, add_filter={'is_ask': True}))
     stories = cache.get_or_set("news-ask-%s"%(page), stories, timeout=TIMEOUT_MEDIUM) # one minute
     if len(stories) < 1 and page != 0:
@@ -146,7 +165,7 @@ def ask(request):
 
 @ratelimit(key="user_or_ip", group="news-get", rate=DEFAULT_GET_RATE, block=True)
 def newest(request): # Done
-    page = int(request.GET.get('p', 0))
+    page = _safe_page(request)
     add_filter = {}
     add_q = []
     if 'submitted_by' in request.GET.keys():
@@ -179,7 +198,7 @@ def newest(request): # Done
 @cache_page(TIMEOUT_SHORT)
 @vary_on_cookie
 def threads(request):
-    page = int(request.GET.get('p', 0))
+    page = _safe_page(request)
     paging_size = settings.PAGING_SIZE
     tree = Comment.objects.filter( tree_id=OuterRef('tree_id'), user=OuterRef('user')).values('tree_id', 'user__pk').annotate(min_level=Min('level')).order_by()
     stories = Comment.objects.filter(
@@ -202,7 +221,7 @@ def threads(request):
 @cache_page(TIMEOUT_SHORT)
 @vary_on_cookie
 def comments(request): # TODO
-    page = int(request.GET.get('p', 0))
+    page = _safe_page(request)
     paging_size = settings.PAGING_SIZE
     add_filter = {}
     if 'submitted_by' in request.GET.keys():

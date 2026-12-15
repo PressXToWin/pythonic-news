@@ -5,7 +5,7 @@
       "reason": "syntax error while parsing AST from file"
     }
   ],
-  "generated_at": "2026-12-13T15:59:11Z",
+  "generated_at": "2026-12-15T04:00:24Z",
   "metrics": {
     "./accounts/__init__.py": {
       "CONFIDENCE.HIGH": 0,
@@ -814,17 +814,17 @@
       "skipped_tests": 0
     },
     "./news/templatetags/news_extra.py": {
-      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
       "SEVERITY.LOW": 0,
-      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
       "loc": 67,
       "nosec": 0,
-      "skipped_tests": 0
+      "skipped_tests": 2
     },
     "./news/tests.py": {
       "loc": 478,
@@ -853,64 +853,23 @@
       "SEVERITY.LOW": 8,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 334,
+      "loc": 350,
       "nosec": 0,
       "skipped_tests": 0
     },
     "_totals": {
-      "CONFIDENCE.HIGH": 15,
+      "CONFIDENCE.HIGH": 13,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 8,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
       "SEVERITY.LOW": 21,
-      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 2547,
+      "loc": 2563,
       "nosec": 0,
-      "skipped_tests": 0
+      "skipped_tests": 2
     }
   },
-  "results": [
-    {
-      "code": "85     clean_html = bleach.clean(html, tags=_ALLOWED_TAGS, attributes=_ALLOWED_ATTRS)\n86     return mark_safe(clean_html)\n",
-      "col_offset": 11,
-      "end_col_offset": 32,
-      "filename": "./news/templatetags/news_extra.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 80,
-        "link": "https://cwe.mitre.org/data/definitions/80.html"
-      },
-      "issue_severity": "MEDIUM",
-      "issue_text": "Potential XSS on mark_safe function.",
-      "line_number": 86,
-      "line_range": [
-        86
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b703_django_mark_safe.html",
-      "test_id": "B703",
-      "test_name": "django_mark_safe"
-    },
-    {
-      "code": "85     clean_html = bleach.clean(html, tags=_ALLOWED_TAGS, attributes=_ALLOWED_ATTRS)\n86     return mark_safe(clean_html)\n",
-      "col_offset": 11,
-      "end_col_offset": 32,
-      "filename": "./news/templatetags/news_extra.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 79,
-        "link": "https://cwe.mitre.org/data/definitions/79.html"
-      },
-      "issue_severity": "MEDIUM",
-      "issue_text": "Use of mark_safe() may expose cross-site scripting vulnerabilities and should be reviewed.",
-      "line_number": 86,
-      "line_range": [
-        86
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b308-mark-safe",
-      "test_id": "B308",
-      "test_name": "blacklist"
-    }
-  ]
+  "results": []
 }
